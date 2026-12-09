@@ -16,6 +16,7 @@ fi
 php artisan storage:link --force || true
 
 if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
+    export DB_DATABASE="/var/www/html/database/database.sqlite"
     mkdir -p /var/www/html/database
     touch /var/www/html/database/database.sqlite
 fi
@@ -29,5 +30,6 @@ php artisan route:cache
 php artisan view:cache
 
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
+chmod -R a+rX /var/www/html/public
 
 exec apache2-foreground

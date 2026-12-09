@@ -97,7 +97,26 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
-    'key' => env('APP_KEY'),
+    'key' => (static function (?string $key): ?string {
+        if (empty($key)) {
+            return $key;
+        }
+        if (str_starts_with($key, 'base64:')) {
+            $decoded = base64_decode(substr($key, 7), true);
+            if ($decoded !== false && strlen($decoded) === 32) {
+                return $key;
+            }
+        }
+        if (strlen($key) === 32) {
+            return $key;
+        }
+        $decodedRaw = base64_decode($key, true);
+        if ($decodedRaw !== false && strlen($decodedRaw) === 32) {
+            return 'base64:' . $key;
+        }
+
+        return 'base64:' . base64_encode(hash('sha256', $key, true));
+    })(env('APP_KEY')),
 
     'previous_keys' => [
         ...array_filter(
