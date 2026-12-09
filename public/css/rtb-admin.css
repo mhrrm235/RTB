@@ -1,0 +1,110 @@
+/* Scoped layout & polish utilities for Rudi Tirta Broiler Filament Admin Panel */
+.rtb-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+}
+@media (min-width: 768px) {
+    .rtb-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.rtb-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+}
+@media (min-width: 768px) {
+    .rtb-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.rtb-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.dark .rtb-kpi-card {
+    background: #18181b;
+    border-color: #27272a;
+}
+.rtb-kpi-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6b7280;
+}
+.dark .rtb-kpi-label {
+    color: #a1a1aa;
+}
+.rtb-kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+    line-height: 1.2;
+}
+
+.rtb-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+}
+.dark .rtb-table-wrap {
+    border-color: #27272a;
+}
+.rtb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+}
+.rtb-table thead th {
+    background: #f9fafb;
+    color: #4b5563;
+    font-weight: 600;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+.dark .rtb-table thead th {
+    background: #27272a;
+    color: #d4d4d8;
+    border-bottom-color: #3f3f46;
+}
+.rtb-table tbody td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+.dark .rtb-table tbody td {
+    border-bottom-color: #27272a;
+}
+.rtb-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.rtb-table tbody tr.rtb-row-highlight {
+    background: #fffbeb;
+}
+.dark .rtb-table tbody tr.rtb-row-highlight {
+    background: rgba(217, 119, 6, 0.12);
+}
+
+.rtb-progress-bg {
+    width: 100%;
+    height: 6px;
+    background: #f3f4f6;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+.dark .rtb-progress-bg {
+    background: #27272a;
+}
+.rtb-progress-fill {
+    height: 100%;
+    background: #d97706;
+    border-radius: 9999px;
+}
